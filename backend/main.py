@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from app.services.github_service import fetch_commits
 from app.ml.features import normalize_commits, daily_commit_stats, hourly_activity
 from app.ml.productivity_model import detect_peak_productivity
+from app.ml.burnout_features import burnout_features
 from dotenv import load_dotenv
 import os
 
@@ -48,4 +49,21 @@ def productivity_insights():
     return {
         "insight": "Peak productivity hours detected",
         "data": insights
+    }
+@app.get("/insights/burnout")
+def burnout_insights():
+    token = os.getenv("GITHUB_TOKEN")
+
+    commits = fetch_commits(
+        owner="octocat",
+        repo="Hello-World",
+        token=token
+    )
+
+    df = normalize_commits(commits)
+    burnout = burnout_features(df)
+
+    return {
+        "insight": "Burnout risk signals detected",
+        "data": burnout
     }
