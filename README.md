@@ -126,12 +126,6 @@ GitHub API (Developer Activity Data)
 
 ---
 
-## 📸 Screenshots
-
-> *(Add screenshots of the dashboard here — especially the overview page and Dev DNA section)*
-
----
-
 ## 🎯 Why This Project Stands Out
 
 * Goes beyond static dashboards → **behavioral intelligence**
@@ -247,7 +241,7 @@ This provides formatted JSON and is the recommended way to explore DevFlow’s A
 
 ## 👋 Author
 
-Built with care to demonstrate **real-world ML + full-stack engineering skills**.
+Built to demonstrate **real-world ML + full-stack engineering skills**.
 
 ---
 
